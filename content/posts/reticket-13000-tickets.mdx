@@ -1,0 +1,85 @@
+---
+title: "One ticket, ten buyers: how Reticket checks every resale ticket"
+description: "An edited screenshot, or a proxy and a few minutes, is enough to fool most ticket checks and cheat honest buyers. Here's how Reticket uses Reclaim to verify every resale ticket where it was booked."
+date: 2026-12-14
+tags: ["Case Study", "Marketplaces", "Usecases"]
+img: "/blog/posts/reticket/cover.jpg"
+author: Mushaheed
+published: true
+---
+
+It's 7:40 on a Saturday night. The opening act has started, and you can feel the bass through the wall. You're fourth in the queue with your phone out, screen brightness all the way up, the ticket screenshot ready.
+
+The guy in front of you holds up his phone. You glance at it, then look again.
+
+It's your ticket. Same seat, same booking number, same QR code. You both paid the same stranger from the same Instagram story. Somewhere behind you, eight more people are holding it too.
+
+The scanner beeps green once. After that, it only beeps red.
+
+Anyone who has bought a resale ticket off a story knows that fear. Aniket Chaudhary built [Reticket](https://reticket.in) so nobody has to feel it in that queue. It's a fan-to-fan resale marketplace in India, and every ticket on it is checked against the account it was booked on before it can be listed. That's about 13,000 tickets so far.
+
+## The ticket that exists ten times
+
+The scam is simple, and that's why it works. A screenshot is a copy, and a copy can be sent to anyone. The seller posts one ticket, sends the same picture to ten buyers, collects ten UPI payments, and stops replying. The truth only comes out at the gate, and by then the seller is long gone.
+
+Aniket set two rules for Reticket. You can't list a ticket unless you can prove it's yours. And you can't sell it for more than you paid.
+
+Both rules depend on facts locked inside the seller's ticketing account: does this booking exist right now, and what did it actually cost? Reticket can't see into that account, and neither can the buyer.
+
+## The plan he nearly shipped
+
+Aniket's first idea was email. Sellers would forward their booking confirmation, and Reticket would check the email's signature to make sure it really came from the ticketing site.
+
+Signed emails are hard to fake, so it was a reasonable plan. But, as he told us, "that still leaves room for a lot of edge cases."
+
+The worst edge case is the scam itself. A confirmation email is a snapshot of the day the ticket was booked. It says nothing about whether the ticket has been cancelled since, or passed on to someone else. And an email can be forwarded ten times just as easily as a screenshot.
+
+## Every other way to check a ticket
+
+Line up the options a marketplace has, and each one has a hole in it.
+
+**Screenshots and PDFs.** Anyone with a phone can edit the price, the seat or the date in under a minute. A screenshot says whatever the seller wants it to say.
+
+**Forwarded emails.** They show the past, and they can be copied without limit.
+
+**Asking sellers for their password.** Now the marketplace is holding thousands of people's ticketing logins. One breach and every one of them is exposed. And no seller should hand a password to a stranger in the first place.
+
+**Building it in-house.** This is the tempting one. Write a login flow for each ticketing site, fetch the booking, read the price. Then the sites change their login pages, and the flows break the week of a big show. Worse, if the check runs on the seller's own phone, a seller who wants to cheat controls everything on it. They can route the traffic through a proxy, edit the response so the price paid reads ten times higher, or replay an old booking. An in-house check has to trust data that passed through the hands of the person it's checking.
+
+## What Reclaim does instead
+
+Reclaim takes that trust out of the picture. When a seller signs in, Reclaim produces a proof that the booking data came from the ticketing site's own servers and wasn't changed on the way. If someone intercepts the connection, tampers with the request or edits the response, the proof doesn't hold. The seller's password stays between the seller and the ticketing site, and it never reaches Reticket. (If you want to see how a proof like this is put together, we built [a 3D walkthrough of it](/posts/how-a-tee-proof-is-made).)
+
+What Reticket receives is a short list of facts it can rely on: the event, the tickets and the price paid.
+
+It's also quick. A seller picks the show, taps to verify, and signs in to the ticketing account they already use, on a screen they already know. Reclaim reads the booking, and the listing is ready. There's nothing to upload and no wait for someone to review a document. Most sellers are done in about a minute. The quickest have done it in 30 seconds.
+
+When Aniket found Reclaim, he wrote that it was "exactly what i was looking for. a seamless verification flow that could integrate well within our app."
+
+The verified price becomes the ceiling for the listing, enforced in code. Sellers can ask for less, but never more. Aniket doesn't have to squint at screenshots at 2am or argue with sellers about markups in DMs.
+
+And when he told us how it compared with everything else he'd looked at, he didn't hedge:
+
+> honestly, i couldn't have found a better alternative than reclaim.
+
+## What a check can't do, and what Reticket does about it
+
+A check at listing time proves the ticket was real and in the seller's account at that moment. It can't stop a seller from doing something with the ticket afterwards, and Reticket doesn't pretend otherwise. The buyer's money is held until after the show, and sellers put down a refundable deposit when they list. So the ticket is checked when it goes up for sale, and nobody gets paid for a ticket that never arrives.
+
+## The numbers so far
+
+Reclaim has checked about **\$410K** worth of bookings for Reticket. That's roughly **13,000 tickets**.
+
+That's 13,000 times a fan proved a ticket was theirs, at the source, in about a minute.
+
+## If you're building something like this
+
+If your product asks people to "upload proof" of something that lives in an online account (a booking, a subscription, a membership, earnings on another platform), the same check works for you. Pick the website and the fields you need at [build.reclaimprotocol.org](https://build.reclaimprotocol.org), and integrate with one prompt through our MCP.
+
+## Going to a show this season?
+
+Back in that queue, the scanner is still beeping red for nine people. You don't have to be one of them.
+
+If plans change and you can't make a show, list your ticket on [reticket.in](https://reticket.in) and get your money back from a fan who'll actually use it. If you missed the sale, look there before you pay a stranger for a screenshot. Every ticket was checked where it was booked before it was listed, nobody can charge more than they paid, and your money waits until the show is over.
+
+A big thank you to Aniket, who built Reticket on his own and kept it running for fans through a packed concert season. He built something fans can trust, and he was generous enough to share his numbers with us. We're proud to be part of it.
