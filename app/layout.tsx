@@ -1,12 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { cx } from "@/lib/utils";
+// globals.css first: it declares the cascade-layer order the design package slots into.
 import "./globals.css";
+import "@reclaimprotocol/design/tokens.css";
+import "@reclaimprotocol/design/css";
 import "katex/dist/katex.min.css";
 import { siteConfig } from "@/config/site";
 import { Providers } from "@/components/providers";
 import PrimarySiteNav from "@/components/common/primary-site-nav";
 import PrimarySiteFooter from "@/components/common/primary-site-footer";
+import { ReclaimBehaviors } from "@/components/design/reclaim-behaviors";
 
 // Self-hosted (latin subset) so builds don't depend on fetching Google Fonts.
 const ibmPlexMono = localFont({
@@ -39,8 +43,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "white" },
-    { media: "(prefers-color-scheme: dark)", color: "black" },
+    { media: "(prefers-color-scheme: light)", color: "#F7F7FB" },
+    { media: "(prefers-color-scheme: dark)", color: "#040A20" },
   ],
 };
 
@@ -55,22 +59,17 @@ export default function RootLayout({
       className={cx(ibmPlexMono.variable, ibmPlexSans.variable)}
       suppressHydrationWarning
     >
-      <head>
-      </head>
-            <body className="antialiased font-sans">
-        <div aria-hidden className="page-atmosphere">
-          <div className="glow-a" />
-          <div className="glow-b" />
-          <div aria-hidden className="guilloche" />
-        </div>
-        <div className="relative z-10">
-          <Providers>
+      <body>
+        <Providers>
+          <ReclaimBehaviors />
+          <div className="rc-surface">
+            {/* The guilloche controller draws its rings into this layer. */}
+            <div data-reclaim-guilloche aria-hidden="true" />
             <PrimarySiteNav />
-            <main>{children}</main>
+            <main className="site-main">{children}</main>
             <PrimarySiteFooter />
-          </Providers>
-        </div>
-        <div aria-hidden className="grain-overlay" />
+          </div>
+        </Providers>
       </body>
     </html>
   );

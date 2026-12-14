@@ -4,8 +4,12 @@ export const siteConfig = {
   description: "Blogs",
   author: "Reclaim Protocol",
   links: {
+    home: "https://reclaimprotocol.org",
+    build: "https://build.reclaimprotocol.org",
+    whitepaper: "https://www.reclaimprotocol.org/whitepaper",
+    contact: "mailto:support@reclaimprotocol.org",
     github: "https://github.com/reclaimprotocol",
-    site: "https://blog.reclaimprotocol.org"
+    site: "https://blog.reclaimprotocol.org",
   },
 };
 

@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import "@/styles/mdx.css";
 import { Metadata } from "next";
 import { siteConfig } from "@/config/site";
+import { ArticleToc } from "@/components/article-toc";
+import { flattenToc } from "@/lib/toc";
 
 interface PostPageProps {
   params: {
@@ -79,22 +81,40 @@ export default async function PostPage({ params }: PostPageProps) {
   }
 
   const img = post.img ? post.img : "/images/notfound.png";
+  const toc = flattenToc(post.toc);
+  const hasToc = toc.length >= 2;
 
   return (
-    <article className="container py-6 prose dark:prose-invert max-w-3xl mx-auto">
-      <h1 className="page-title mb-2 text-center">{post.title}</h1>
-      <div className="text-center">
-        <div>{post.author}</div>
-        <div>{formatDate(post.date)}</div>
-      </div>
+    <div
+      className="rc-page site-page article-layout"
+      data-width="xl"
+      data-has-toc={hasToc || undefined}
+    >
+      {hasToc ? <ArticleToc entries={toc} /> : null}
+      <article className="article-body">
+      <header className="rc-page-header article-header">
+        <div>
+          <h1>{post.title}</h1>
+          <div className="rc-page-header__meta">
+            <span>{post.author}</span>
+            <span aria-hidden="true">·</span>
+            <time dateTime={new Date(post.date).toISOString()}>
+              {formatDate(post.date)}
+            </time>
+          </div>
+        </div>
+      </header>
       <img
         src={img}
-        alt={post.title}
-        className="rounded"
+        alt=""
+        className="article-hero"
         width={1920}
         height={1080}
       />
-      <MDXContent code={post.body} />
-    </article>
+      <div className="prose dark:prose-invert max-w-none">
+        <MDXContent code={post.body} />
+      </div>
+      </article>
+    </div>
   );
 }

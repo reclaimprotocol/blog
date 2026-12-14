@@ -23,6 +23,7 @@ const posts = defineCollection({
       date: s.isodate(),
       published: s.boolean().default(true),
       tags: s.array(s.string()).optional(),
+      toc: s.toc(),
       body: s.mdx(),
     })
     .transform(computedFields),
@@ -40,8 +41,10 @@ export default defineConfig({
   collections: { posts },
   mdx: {
     rehypePlugins: [
-      rehypeKatex,
+      // Slug before KaTeX: once math is rendered its text appears three times
+      // (e.g. "padding-λλλ") and stops matching the `toc` field's anchors.
       rehypeSlug,
+      rehypeKatex,
       [rehypePrettyCode, { theme: "github-dark" }],
       [
         rehypeAutolinkHeadings,

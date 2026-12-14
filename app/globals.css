@@ -1,395 +1,372 @@
-@tailwind base;
+/*
+ * Cascade order. @reclaimprotocol/design ships every rule inside a named layer,
+ * and unlayered CSS beats all layers, so Tailwind's preflight goes in the lowest
+ * layer (tw-base). Otherwise it would reset rc-button, rc-card and the rest.
+ * This file is imported before the design package so this statement fixes the
+ * order. Tailwind components/utilities stay unlayered, so utilities still win.
+ */
+@layer tw-base, oat, rc-reset, rc-tokens, rc-base, rc-components, rc-effects, rc-utilities;
+
+@layer tw-base {
+  @tailwind base;
+}
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
- :root {
- /* surfaces */
- --surface: #F7F7FB;
- --panel: #FFFFFF;
- --panel-2: #FAFAFD;
+/*
+ * Bridge: the design tokens name "IBM Plex Mono/Sans", while next/font serves
+ * the self-hosted files under generated family names. `html:root` outranks the
+ * token selectors (`:root`, `[data-theme]`).
+ */
+html:root {
+  --rc-font-family-mono: var(--font-mono), "IBM Plex Mono", ui-monospace,
+    SFMono-Regular, Menlo, monospace;
+  --rc-font-family-sans: var(--font-sans), "IBM Plex Sans", system-ui,
+    sans-serif;
 
- /* ink */
- --ink: #121212;
- --ink-2: #333333;
- --ink-3: rgba(18, 18, 18, 0.55);
+  /* Legacy blog variables, kept as aliases of the design tokens so MDX posts
+     and shadcn components follow the same palette in both themes. */
+  --surface: var(--rc-color-surface-canvas);
+  --panel: var(--rc-color-surface-panel);
+  --panel-2: var(--rc-color-surface-panel-subtle);
+  --ink: var(--rc-color-text-primary);
+  --ink-2: var(--rc-color-text-secondary);
+  --ink-3: var(--rc-color-text-tertiary);
+  --line: var(--rc-color-border-default);
+  --line-2: var(--rc-color-border-strong);
+  --acc: var(--rc-color-action-primary);
+  --acc-soft: var(--rc-color-alpha-blue-06);
+  --racing-blue: var(--rc-color-action-primary);
+  --racing-mid: var(--rc-color-action-primary-hover);
+  --spec: var(--rc-color-action-primary-hover);
+  --ok: var(--rc-color-status-success);
+  --warn: var(--rc-color-status-warning);
+  --bad: var(--rc-color-status-danger);
+  --code-bg: #121212;
+  --ease-out: var(--rc-easing-standard);
 
- /* lines */
- --line: #E6E6EE;
- --line-2: #CCCCCC;
-
- /* accent — racing blue */
- --acc: #0000EE;
- --acc-soft: rgba(0, 0, 238, 0.06);
- --racing-blue: #0000EE;
- --racing-mid: #6666FF;
- --spec: #6666FF;
-
- /* status */
- --ok: #2C5F18;
- --warn: #7A3B0E;
- --bad: #8A0F4A;
-
- /* code */
- --code-bg: #121212;
-
- /* type */
- --font-mono: "IBM Plex Mono", monospace;
- --font-sans: "IBM Plex Sans", system-ui, sans-serif;
-
- /* motion */
- --ease-out: cubic-bezier(0.2, 0.6, 0.2, 1);
-
- /* shadcn-style tokens mapped to the spec */
- --background: var(--surface);
- --foreground: var(--ink);
-
- --card: var(--panel);
- --card-foreground: var(--ink);
-
- --popover: var(--panel);
- --popover-foreground: var(--ink);
-
- --primary: var(--acc);
- --primary-foreground: #FFFFFF;
-
- --secondary: var(--panel-2);
- --secondary-foreground: var(--ink-2);
-
- --muted: var(--panel-2);
- --muted-foreground: var(--ink-3);
-
- --accent: var(--acc-soft);
- --accent-foreground: var(--acc);
-
- --destructive: var(--bad);
- --destructive-foreground: #FFFFFF;
-
- --border: var(--line-2);
- --input: var(--line-2);
- --ring: var(--acc);
-
- --radius: 2px;
- }
-
- .dark {
- /* surfaces */
- --surface: #040A20;
- --panel: #08102E;
- --panel-2: #0B1638;
-
- /* ink */
- --ink: #FFFFFF;
- --ink-2: #CCCCFF;
- --ink-3: rgba(204, 204, 255, 0.55);
-
- /* lines */
- --line: rgba(204, 204, 255, 0.14);
- --line-2: rgba(204, 204, 255, 0.24);
-
- /* accent — racing blue */
- --acc: #6666FF;
- --acc-soft: rgba(102, 102, 255,  0.12);
-
- /* status */
- --ok: #9BE38A;
- --warn: #F0B979;
- --bad: #FF9EC4;
-
- /* code */
- --code-bg: #02061A;
-
- /* shadcn-style tokens mapped to the spec */
- --background: var(--surface);
- --foreground: var(--ink);
-
- --card: var(--panel);
- --card-foreground: var(--ink);
-
- --popover: var(--panel);
- --popover-foreground: var(--ink);
-
- --primary: var(--acc);
- --primary-foreground: #FFFFFF;
-
- --secondary: var(--panel-2);
- --secondary-foreground: var(--ink-2);
-
- --muted: var(--panel-2);
- --muted-foreground: var(--ink-3);
-
- --accent: var(--acc-soft);
- --accent-foreground: var(--acc);
-
- --destructive: var(--bad);
- --destructive-foreground: #FFFFFF;
-
- --border: var(--line-2);
- --input: var(--line-2);
- --ring: var(--acc);
-
- --radius: 2px;
- }
+  /* shadcn/Tailwind color slots (used as raw colors, see tailwind.config.ts) */
+  --background: var(--surface);
+  --foreground: var(--ink);
+  --card: var(--panel);
+  --card-foreground: var(--ink);
+  --popover: var(--panel);
+  --popover-foreground: var(--ink);
+  --primary: var(--acc);
+  --primary-foreground: #ffffff;
+  --secondary: var(--panel-2);
+  --secondary-foreground: var(--ink-2);
+  --muted: var(--panel-2);
+  --muted-foreground: var(--ink-3);
+  --accent: var(--acc-soft);
+  --accent-foreground: var(--acc);
+  --destructive: var(--bad);
+  --destructive-foreground: #ffffff;
+  --border: var(--line-2);
+  --input: var(--line-2);
+  --ring: var(--acc);
+  --radius: 2px;
+}
+html[data-theme="dark"]:root {
+  --acc-soft: var(--rc-color-alpha-blue-12);
+  --code-bg: #02061a;
 }
 
-@layer base {
- * {
- @apply border-border;
- }
- html {
- scroll-behavior: smooth;
- }
- body {
- @apply bg-background text-foreground antialiased;
- font-variant-numeric: tabular-nums;
- }
+html {
+  /* Oat sets the root size to the 12.5px body token, which would shrink every
+     rem (Tailwind utilities, prose, MDX components). Keep the browser default;
+     design components size themselves in px tokens, and body text stays at the
+     design body size below. */
+  font-size: 100%;
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+body {
+  background: var(--rc-color-surface-canvas);
+  color: var(--rc-color-text-primary);
+  font-family: var(--rc-font-family-sans);
 }
 
-/* Typography — mono carries structure (headings, labels, identifiers), sans carries explanation */
-h1, h2, h3, h4 {
- font-family: var(--font-mono);
- font-weight: 500;
- letter-spacing: -0.01em;
+/* ===== Site chrome ===== */
+
+.site-main {
+  min-block-size: calc(100dvb - var(--rc-layout-topbar-height));
 }
-h5, h6 {
- font-family: var(--font-mono);
+.site-page {
+  margin-inline: auto;
+  inline-size: 100%;
 }
-
-/* Identifiers, meta, labels are mono */
-time, code, pre, .eyebrow {
- font-family: var(--font-mono);
+/* Borderless bar, centered on the same column as the page content. Three
+   columns (1fr auto 1fr) keep the nav at the true center whatever the widths
+   of the brand and the actions. */
+.site-app-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  background: transparent;
+  border-block-end: 0;
+  margin-inline: auto;
+  max-inline-size: var(--rc-layout-page-width-xl);
+  min-block-size: 72px;
+  padding-inline: var(--rc-layout-page-padding-inline);
 }
-
-.mono-nums {
- font-variant-numeric: tabular-nums;
- font-feature-settings: "tnum" 1;
+.site-app-bar .rc-app-bar__brand {
+  justify-self: start;
 }
-
-/* Focus — never removed, never a glow */
-:focus-visible {
- outline: 2px solid var(--acc);
- outline-offset: 2px;
- border-radius: 2px;
+.site-app-bar .rc-app-bar__actions {
+  justify-self: end;
 }
-
-@layer components {
- /* Primary button: fills with the racing-blue gradient, mono 700 */
- .btn-primary-gradient {
- background-image: linear-gradient(#0000EE 0%,#6666F5 100%);
- color: #FFFFFF;
- font-family: var(--font-mono);
- font-weight: 700;
- transition: transform 90ms var(--ease-out), box-shadow 160ms var(--ease-out);
- }
- .btn-primary-gradient:hover {
- box-shadow: 0 1px 3px rgba(18, 18, 18, 0.15);
- filter: brightness(1.03);
- }
- .btn-primary-gradient:active {
- transform: scale(0.965);
- }
-
- /* spec pill — tags and status */
- .tag-pill {
- display: inline-block;
- border: 1px solid var(--line);
- background: var(--acc-soft);
- color: var(--acc);
- border-radius: 999px;
- padding: 2px 9px;
- font-family: var(--font-mono);
- font-size: 10.5px;
- font-weight: 600;
- letter-spacing: 0.1em;
- text-transform: uppercase;
- line-height: 1.4;
- }
-
- /* spec card — 2px radius, hairline border, 24px padding */
- .spec-card {
- border: 1px solid var(--line-2);
- background: var(--card);
- color: var(--card-foreground);
- border-radius: 2px;
- transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
- }
- .spec-card:hover {
-    transform: translateY(-2px);
- box-shadow: 0 6px 18px rgba(18, 18, 18, 0.08);
- }
-
- /* the grain tile — subtle surface texture */
- .noise-bg {
- background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
- background-size: 200px 200px;
- background-attachment: fixed;
- }
+.site-app-bar .rc-app-bar__brand img {
+  block-size: 32px;
+  inline-size: 32px;
 }
-
-.one:after {
- display: block;
-
- transform: scaleX(0);
- transition: transform 250ms var(--ease-out);
+.site-brand-mark[data-for-theme="dark"],
+html[data-theme="dark"] .site-brand-mark[data-for-theme="light"] {
+  display: none;
 }
-.one:hover:after {
-  transform: scaleX(1);
+html[data-theme="dark"] .site-brand-mark[data-for-theme="dark"] {
+  display: block;
 }
-
-.one {
- position: relative;
+.site-app-bar .rc-button[data-size="xl"] {
+  --rc-component-button-padding-inline: 18px;
+  font-size: 14px;
 }
-.one:after {
- content: "";
- position: absolute;
- left: 0; bottom: 0;
- width: 100%;
- height: 1px;
- background: currentColor;
+.site-app-bar .rc-button[data-icon-only] > [data-theme-icon] > svg {
+  block-size: 20px;
+  inline-size: 20px;
+}
+.site-app-bar .rc-nav-link {
+  font-size: 15px;
+  min-block-size: var(--rc-size-control-xl);
+  padding-inline: var(--rc-space-3);
+}
+@media (max-width: 40rem) {
+  /* Phones: the design system's compact bar, where the nav scrolls. */
+  .site-app-bar {
+    display: flex;
+    padding-inline: var(--rc-layout-page-padding-inline-compact);
+  }
+}
+.site-app-bar .rc-app-bar__nav {
+  /* `safe` falls back to start when the nav overflows and scrolls on phones. */
+  justify-content: safe center;
+}
+.site-app-bar .rc-nav-link {
+  text-decoration: none;
+}
+.site-footer {
+  align-items: center;
+  border-block-start: var(--rc-border-width-default) solid
+    var(--rc-color-border-default);
+  color: var(--rc-color-text-tertiary);
+  display: flex;
+  flex-wrap: wrap;
+  font-family: var(--rc-font-family-mono);
+  font-size: var(--rc-font-size-small);
+  gap: var(--rc-space-3);
+  justify-content: space-between;
+  margin-inline: auto;
+  max-inline-size: var(--rc-layout-page-width-xl);
+  padding: var(--rc-space-5) var(--rc-layout-page-padding-inline);
+}
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rc-space-4);
+}
+.site-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+.site-footer a:hover {
+  color: var(--rc-color-action-primary);
 }
 
-.axhover:hover {
- mask-image: linear-gradient(
- -75deg,
-    rgba(0, 0, 0, 0.6) 30%,
- #000 50%,
-    rgba(0, 0, 0, 0.6) 70%,
- );
- -webkit-mask-size: 200%;
- mask-size: 200%;
- animation: shine 2s infinite;
+/* ===== Post cards ===== */
+
+.post-grid {
+  --rc-grid-min: 280px;
+}
+.post-card {
+  background: var(--rc-color-surface-panel);
+  block-size: 100%;
+  /* media, title, description (takes the slack), byline pinned to the bottom */
+  grid-template-rows: auto auto 1fr auto;
+}
+.post-card__media {
+  aspect-ratio: 16 / 9;
+  background: var(--rc-color-surface-panel-subtle);
+  border: var(--rc-border-width-default) solid var(--rc-color-border-default);
+  border-radius: var(--rc-radius-container);
+  display: block;
+  inline-size: 100%;
+  object-fit: cover;
+}
+.post-card .rc-link-card__head > strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: var(--rc-font-size-lede);
+  line-height: 1.35;
+  overflow: hidden;
+}
+.post-card .rc-link-card__desc {
+  color: var(--rc-color-text-tertiary);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.post-card .rc-link-card__foot {
+  align-self: end;
+  grid-row: -2;
+}
+.post-card:hover .rc-link-card__head > strong {
+  color: var(--rc-color-action-primary);
 }
 
-@keyframes shine {
- from { -webkit-mask-position: 150%; }
- to { -webkit-mask-position: -50%; }
+.site-pagination {
+  justify-content: center;
+  margin-block-start: var(--rc-space-400);
 }
-/* Post titles — a racing-blue underline that draws on hover, mono voice per the spec */
-.post-title-link {
-  background-image: linear-gradient(var(--acc), var(--acc));
+.site-pagination .rc-button[aria-current="page"] {
+  border-color: var(--rc-color-action-primary);
+  color: var(--rc-color-action-primary);
 }
 
-/* Page titles carry the mono structure voice */
+/* ===== Article ===== */
+
+.article-header {
+  margin-block-end: var(--rc-space-5);
+}
+.article-header h1 {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  text-wrap: balance;
+}
+.article-hero {
+  aspect-ratio: 16 / 9;
+  block-size: auto;
+  border: var(--rc-border-width-default) solid var(--rc-color-border-default);
+  border-radius: var(--rc-radius-container);
+  display: block;
+  inline-size: 100%;
+  margin-block-end: var(--rc-space-400);
+  object-fit: cover;
+}
+
+/* Article layout: one 796px reading column; on wide screens a 198px heading
+   rail (the design system's document rail width) sits on its left. */
+.article-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 796px);
+  justify-content: center;
+}
+.article-toc {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .article-layout[data-has-toc] {
+    column-gap: 40px;
+    grid-template-columns: 198px minmax(0, 1fr);
+  }
+  .article-toc {
+    align-self: start;
+    display: grid;
+    gap: var(--rc-space-3);
+    inset-block-start: var(--rc-space-5);
+    max-block-size: calc(100dvb - 2 * var(--rc-space-5));
+    overflow-y: auto;
+    padding-block-start: 6px;
+    position: sticky;
+  }
+}
+.article-toc .rc-eyebrow {
+  margin: 0;
+  padding-inline: var(--rc-space-3);
+}
+.article-toc nav {
+  border-inline-start: var(--rc-border-width-default) solid
+    var(--rc-color-border-default);
+  display: grid;
+}
+.article-toc__link {
+  border-inline-start: 2px solid transparent;
+  color: var(--rc-color-text-tertiary);
+  font: var(--rc-font-weight-medium) 13px / 1.4 var(--rc-font-family-mono);
+  margin-inline-start: -1px;
+  padding: 6px var(--rc-space-3);
+  text-decoration: none;
+  transition: color var(--rc-duration-hover) var(--rc-easing-standard),
+    background-color var(--rc-duration-hover) var(--rc-easing-standard);
+}
+.article-toc__link[data-depth="1"] {
+  font-weight: var(--rc-font-weight-regular);
+  padding-inline-start: calc(var(--rc-space-3) + 12px);
+}
+.article-toc__link:hover,
+.article-toc__link[aria-current="location"] {
+  background: var(--rc-color-action-subtle);
+  color: var(--rc-color-action-primary);
+}
+.article-toc__link[aria-current="location"] {
+  border-inline-start-color: var(--rc-color-action-primary);
+}
+.prose :where(h1, h2, h3, h4)[id] {
+  scroll-margin-top: var(--rc-space-5);
+}
+
+/* Article body: Tailwind Typography's own palette (prose / dark:prose-invert),
+   as on the previous blog. The design system sets body text to 12.5px, so the
+   article restores the 16px reading size explicitly. Mono carries structure,
+   sans carries explanation. */
+.prose {
+  font-family: var(--rc-font-family-sans);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+.prose :where(h1, h2, h3, h4, h5, h6):not(:where(.not-prose *)) {
+  font-family: var(--rc-font-family-mono);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.prose :where(code, pre, time):not(:where(.not-prose *)) {
+  font-family: var(--rc-font-family-mono);
+}
+.prose :where(img, video):not(:where(.not-prose *)) {
+  border-radius: var(--rc-radius-container);
+}
+
+/* ===== Legacy helpers still used by MDX components ===== */
+
 .page-title {
-  font-family: var(--font-mono);
+  font-family: var(--rc-font-family-mono);
   font-weight: 500;
   letter-spacing: -0.01em;
 }
-
-/* Article prose — identifiers in mono, titles understated */
-.prose h1, .prose h2, .prose h3 {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--ink);
+.mono-nums {
+  font-variant-numeric: tabular-nums;
 }
-
-/* Site nav links — spec muted ink, racing-blue hover */
-.nav-link {
-  color: var(--ink-3);
-}
-.nav-link:hover {
+.tag-pill {
+  background: var(--acc-soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
   color: var(--acc);
+  display: inline-block;
+  font-family: var(--rc-font-family-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  padding: 2px 9px;
+  text-transform: uppercase;
 }
-
-
-@layer components {
-  /* ===== Atmosphere: film grain, ambient glow, guilloche ===== */
-
-  /* Fine grain pinned over the whole page (film-grade texture) */
-  .grain-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    pointer-events: none;
-    opacity: 0.4;
-    mix-blend-mode: soft-light;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
-    background-size: 180px 180px;
-  }
-
-  /* Soft racing-blue glows the glass surfaces sit over */
-  /* Fixed backdrop the glass surfaces sit over */
-  .page-atmosphere {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    overflow: hidden;
-    pointer-events: none;
-  }
-
-    .glow-a {
-    position: absolute;
-    width: 52vw; height: 52vw;
-    left: -16vw; top: -18vw;
-    background: radial-gradient(circle, color-mix(in srgb, var(--acc) 12%, transparent) 0%, transparent 68%);
-  }
-  .glow-b {
-    position: absolute;
-    width: 44vw; height: 44vw;
-    right: -12vw; bottom: -16vw;
-    background: radial-gradient(circle, color-mix(in srgb, var(--acc) 12%, transparent) 0%, transparent 66%);
-  }
-  .glow-c {
-    position: absolute;
-    width: 74vw; height: 40vw;
-    left: 50%; top: 4%;
-    transform: translateX(-50%);
-    background: radial-gradient(ellipse at center, color-mix(in srgb, var(--acc) 9%, transparent) 0%, transparent 62%);
-  }
-
-  /* Guilloche — the brand medallion, theme-ready assets */
-  .guilloche {
-    position: absolute;
-    inset: 10% auto auto 50%;
-    width: min(58vw, 560px);
-    height: min(58vw, 560px);
-    transform: translateX(-50%);
-    background-image: url("/pattern/reclaim-guilloche-light.svg");
-    background-repeat: no-repeat;
-    background-size: contain;
-    background-position: center;
-    pointer-events: none;
-  }
-  .dark .guilloche {
-    background-image: url("/pattern/reclaim-guilloche-dark.svg");
-  }
-
-  /* Shared glass-surface treatment */
-  .glass {
-    position: relative;
-    background: color-mix(in srgb, var(--surface) 62%, transparent);
-    -webkit-backdrop-filter: blur(16px) saturate(1.25);
-    backdrop-filter: blur(16px) saturate(1.25);
-    border: 1px solid color-mix(in srgb, var(--line-2) 60%, transparent);
-    box-shadow: 0 18px 44px -24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  }
-  .glass::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 42%);
-  }
-
-  /* Primary button — glass over the racing-blue gradient */
-  .btn-primary-gradient {
-    background-image: linear-gradient(160deg, color-mix(in srgb, var(--acc) 88%, transparent) 0%, color-mix(in srgb, var(--racing-mid) 70%, transparent) 100%);
-    color: #FFFFFF;
-    font-family: var(--font-mono);
-    font-weight: 700;
-    -webkit-backdrop-filter: blur(12px) saturate(1.3);
-    backdrop-filter: blur(12px) saturate(1.3);
-    border: 1px solid color-mix(in srgb, var(--acc) 55%, transparent);
-    box-shadow: 0 14px 32px -18px rgba(0, 0, 238, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-    transition: transform 90ms var(--ease-out), box-shadow 160ms var(--ease-out);
-  }
-  .btn-primary-gradient:hover {
-    box-shadow: 0 16px 36px -16px rgba(0, 0, 238, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.34);
-    filter: brightness(1.03);
-  }
-  .btn-primary-gradient:active {
-    transform: scale(0.965);
-  }
+.spec-card {
+  background: var(--card);
+  border: 1px solid var(--line-2);
+  border-radius: 2px;
+  color: var(--card-foreground);
 }
