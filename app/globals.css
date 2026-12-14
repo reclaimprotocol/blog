@@ -316,6 +316,33 @@ html[data-theme="dark"] .site-ambient {
 html[data-theme="dark"] .site-ambient__sparkle {
   --sparkle-color: rgba(230, 228, 255, 0.9);
 }
+/* Light mode: pale violet on white barely registers, so go deeper, bigger,
+   thicker, with a soft glow, and hold each twinkle a little longer. */
+html:not([data-theme="dark"]) .site-ambient__sparkle {
+  --sparkle-color: rgba(52, 40, 255, 0.95);
+  animation-name: ambient-sparkle-light;
+  background: radial-gradient(circle, var(--sparkle-color) 0 1.6px, transparent 3.5px),
+    linear-gradient(transparent 40%, var(--sparkle-color) 50%, transparent 60%),
+    linear-gradient(90deg, transparent 40%, var(--sparkle-color) 50%, transparent 60%);
+  filter: drop-shadow(0 0 5px rgba(102, 102, 255, 0.75));
+  scale: 1.5;
+}
+@keyframes ambient-sparkle-light {
+  0%,
+  80% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0deg);
+  }
+  86%,
+  92% {
+    opacity: 1;
+    transform: scale(1) rotate(30deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(60deg);
+  }
+}
 .site-ambient__sparkle:nth-of-type(1) { inset: 18% auto auto 12%; --sparkle-duration: 7s; --sparkle-delay: -1s; }
 .site-ambient__sparkle:nth-of-type(2) { inset: 42% 9% auto auto; --sparkle-duration: 9s; --sparkle-delay: -4s; --sparkle-size: 20px; }
 .site-ambient__sparkle:nth-of-type(3) { inset: 71% auto auto 28%; --sparkle-duration: 8s; --sparkle-delay: -6s; }
