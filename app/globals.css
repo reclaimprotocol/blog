@@ -185,6 +185,175 @@ html[data-theme="dark"] .site-brand-mark[data-for-theme="dark"] {
   color: var(--rc-color-action-primary);
 }
 
+/* ===== Ambient background =====
+   Fixed layer under the guilloche: corner glows (as on the previous blog),
+   drifting purple blobs whose radial gradients fade to transparent at the
+   edge, and rare sparkles. Only transform and opacity animate. */
+
+.rc-surface > .site-ambient {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: fixed;
+  z-index: 0;
+}
+.site-ambient {
+  --ambient-violet: #8b6cff;
+  --ambient-strength: 1;
+}
+html[data-theme="dark"] .site-ambient {
+  --ambient-violet: #9d85ff;
+  --ambient-strength: 1.35;
+}
+
+.site-ambient__glow {
+  position: absolute;
+}
+.site-ambient__glow[data-corner="start"] {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--rc-color-action-primary) 12%, transparent) 0%,
+    transparent 68%
+  );
+  block-size: 52vw;
+  inline-size: 52vw;
+  inset-block-start: -18vw;
+  inset-inline-start: -16vw;
+}
+.site-ambient__glow[data-corner="end"] {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--rc-color-action-primary) 12%, transparent) 0%,
+    transparent 66%
+  );
+  block-size: 44vw;
+  inline-size: 44vw;
+  inset-block-end: -16vw;
+  inset-inline-end: -12vw;
+}
+
+.site-ambient__blob {
+  --blob-size: 38vmax;
+  animation: ambient-drift var(--blob-duration, 48s) ease-in-out infinite
+    alternate;
+  animation-delay: var(--blob-delay, 0s);
+  background: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--blob-color) calc(9% * var(--ambient-strength)), transparent) 0%,
+    color-mix(in srgb, var(--blob-color) calc(4% * var(--ambient-strength)), transparent) 38%,
+    transparent 70%
+  );
+  block-size: var(--blob-size);
+  border-radius: 50%;
+  inline-size: var(--blob-size);
+  position: absolute;
+  will-change: transform;
+}
+.site-ambient__blob:nth-of-type(3) {
+  --blob-color: var(--ambient-violet);
+  --blob-duration: 52s;
+  inset-block-start: 8%;
+  inset-inline-start: 6%;
+}
+.site-ambient__blob:nth-of-type(4) {
+  --blob-color: var(--rc-color-action-primary-hover);
+  --blob-duration: 61s;
+  --blob-delay: -17s;
+  --blob-size: 44vmax;
+  inset-block-start: 30%;
+  inset-inline-end: -4%;
+}
+.site-ambient__blob:nth-of-type(5) {
+  --blob-color: var(--ambient-violet);
+  --blob-duration: 57s;
+  --blob-delay: -31s;
+  --blob-size: 32vmax;
+  inset-block-end: -6%;
+  inset-inline-start: 22%;
+}
+.site-ambient__blob:nth-of-type(6) {
+  --blob-color: var(--rc-color-action-primary-hover);
+  --blob-duration: 67s;
+  --blob-delay: -9s;
+  --blob-size: 28vmax;
+  inset-block-start: -8%;
+  inset-inline-end: 24%;
+}
+@keyframes ambient-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(6vw, -4vh, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-4vw, 5vh, 0) scale(0.94);
+  }
+  100% {
+    transform: translate3d(3vw, 2vh, 0) scale(1.04);
+  }
+}
+
+/* Four-point glints, each visible for about 9% of a 7–16s cycle. Durations
+   and delays are staggered, so one or two show at a time, in different spots. */
+.site-ambient__sparkle {
+  animation: ambient-sparkle var(--sparkle-duration, 19s) ease-out infinite;
+  animation-delay: var(--sparkle-delay, 0s);
+  background: radial-gradient(
+      circle,
+      var(--sparkle-color) 0 1px,
+      transparent 2.5px
+    ),
+    linear-gradient(transparent 44%, var(--sparkle-color) 50%, transparent 56%),
+    linear-gradient(90deg, transparent 44%, var(--sparkle-color) 50%, transparent 56%);
+  block-size: var(--sparkle-size, 16px);
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  inline-size: var(--sparkle-size, 16px);
+  opacity: 0;
+  position: absolute;
+  --sparkle-color: color-mix(in srgb, var(--rc-color-action-primary-hover) 80%, transparent);
+}
+html[data-theme="dark"] .site-ambient__sparkle {
+  --sparkle-color: rgba(230, 228, 255, 0.9);
+}
+.site-ambient__sparkle:nth-of-type(1) { inset: 18% auto auto 12%; --sparkle-duration: 7s; --sparkle-delay: -1s; }
+.site-ambient__sparkle:nth-of-type(2) { inset: 42% 9% auto auto; --sparkle-duration: 9s; --sparkle-delay: -4s; --sparkle-size: 20px; }
+.site-ambient__sparkle:nth-of-type(3) { inset: 71% auto auto 28%; --sparkle-duration: 8s; --sparkle-delay: -6s; }
+.site-ambient__sparkle:nth-of-type(4) { inset: 12% 31% auto auto; --sparkle-duration: 11s; --sparkle-delay: -2s; --sparkle-size: 20px; }
+.site-ambient__sparkle:nth-of-type(5) { inset: 58% auto auto 6%; --sparkle-duration: 10s; --sparkle-delay: -7s; }
+.site-ambient__sparkle:nth-of-type(6) { inset: 84% 18% auto auto; --sparkle-duration: 13s; --sparkle-delay: -9s; }
+.site-ambient__sparkle:nth-of-type(7) { inset: 33% auto auto 47%; --sparkle-duration: 12s; --sparkle-delay: -5s; --sparkle-size: 22px; }
+.site-ambient__sparkle:nth-of-type(8) { inset: 24% auto auto 68%; --sparkle-duration: 14s; --sparkle-delay: -11s; }
+.site-ambient__sparkle:nth-of-type(9) { inset: 66% 34% auto auto; --sparkle-duration: 15s; --sparkle-delay: -3s; --sparkle-size: 20px; }
+.site-ambient__sparkle:nth-of-type(10) { inset: 9% auto auto 41%; --sparkle-duration: 16s; --sparkle-delay: -13s; }
+.site-ambient__sparkle:nth-of-type(11) { inset: 50% auto auto 86%; --sparkle-duration: 9.5s; --sparkle-delay: -8s; }
+.site-ambient__sparkle:nth-of-type(12) { inset: 90% auto auto 52%; --sparkle-duration: 12.5s; --sparkle-delay: -10s; --sparkle-size: 20px; }
+@keyframes ambient-sparkle {
+  0%,
+  88% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0deg);
+  }
+  92% {
+    opacity: 1;
+    transform: scale(1) rotate(25deg);
+  }
+  97%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(45deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-ambient__blob {
+    animation: none;
+  }
+  .site-ambient__sparkle {
+    display: none;
+  }
+}
+
 /* ===== Post cards ===== */
 
 .post-grid {
