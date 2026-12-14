@@ -1,67 +1,45 @@
-import Logo from "../logo";
-import { MobileNav } from "../mobile-nav";
 import Link from "next/link";
+import markBlue from "@reclaimprotocol/design/assets/brand/identity/mark-blue-transparent.png";
+import markWhite from "@reclaimprotocol/design/assets/brand/identity/mark-white-transparent.png";
+import { siteConfig } from "@/config/site";
+import { RcIcon } from "@/components/design/rc-icon";
+import { ThemeToggle } from "@/components/design/theme-toggle";
 
+const { links } = siteConfig;
+
+/** Site app bar from @reclaimprotocol/design ("Site pages" pattern). */
 const PrimarySiteNav = () => {
   return (
-    <nav className="container px-8 mx-auto max-w-screen-lg xl:px-5 py-6 lg:py-8">
-      <div className="flex flex-wrap justify-between md:flex-nowrap md:gap-14">
-        <div className="order-1 hidden w-full flex-col items-center justify-start md:order-none md:flex md:w-auto md:flex-1 md:flex-row md:justify-end">
-          <Link
-            href={"https://reclaimprotocol.org"}
-            className="px-5 py-2 text-base font-medium nav-link"
-          >
-            Home
-          </Link>
-          <a
-            href={"https://dev.reclaimprotocol.org/dashboard"}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-5 py-2 text-base font-medium nav-link"
-          >
-            Dashboard
-          </a>
-          <a
-            href={"https://t.me/protocolreclaim"}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-5 py-2 text-base font-medium nav-link"
-          >
-            Community
-          </a>
-        </div>
-        <div className="flex w-full items-center justify-between md:w-auto">
-          <Link href={"https://reclaimprotocol.org"}>
-            <Logo className="w-8 md:w-10" />
-          </Link>
-          <MobileNav />
-        </div>
-        <div className="order-2 hidden w-full flex-col items-center justify-start md:order-none md:flex md:w-auto md:flex-1 md:flex-row">
-          <Link
-            href={"/"}
-            className="px-5 py-2 text-base font-medium nav-link"
-          >
-            Blogs
-          </Link>
-          <a
-            href={"https://www.reclaimprotocol.org/whitepaper"}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-5 py-2 text-base font-medium nav-link"
-          >
-            Whitepaper
-          </a>
-          <a
-            href="https://docs.reclaimprotocol.org/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-5 py-2 text-base font-medium nav-link"
-          >
-            Docs
-          </a>
-        </div>
+    <header className="rc-app-bar site-app-bar">
+      <a className="rc-app-bar__brand" href={links.home} aria-label="Reclaim home">
+        {/* CSS shows one mark per theme (see .site-brand-mark in globals.css). */}
+        <img className="site-brand-mark" data-for-theme="light" src={markBlue.src} alt="" width={32} height={32} />
+        <img className="site-brand-mark" data-for-theme="dark" src={markWhite.src} alt="" width={32} height={32} />
+      </a>
+      <nav className="rc-app-bar__nav" aria-label="Site">
+        <Link className="rc-nav-link" href="/posts" aria-current="page">
+          <span>Blog</span>
+        </Link>
+        <a className="rc-nav-link" href={links.whitepaper}>
+          <span>Whitepaper</span>
+        </a>
+        <a className="rc-nav-link" href={links.contact}>
+          <span>Contact us</span>
+        </a>
+      </nav>
+      <div className="rc-app-bar__actions">
+        <ThemeToggle />
+        <a
+          className="rc-button"
+          data-variant="primary"
+          data-size="xl"
+          href={links.build}
+        >
+          For developers
+          <RcIcon name="arrowRight" />
+        </a>
       </div>
-    </nav>
+    </header>
   );
 };
 

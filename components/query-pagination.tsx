@@ -1,68 +1,40 @@
-"use client";
-
-import { usePathname, useSearchParams } from "next/navigation";
-import {
-  Pagination,
-  PaginationContent,
-  PaginationItem,
-  PaginationLink,
-  PaginationPrevious,
-  PaginationNext,
-} from "./ui/pagination";
+import Link from "next/link";
+import { RcIcon } from "@/components/design/rc-icon";
 
 interface QueryPaginationProps {
+  currentPage: number;
   totalPages: number;
-  className?: string;
 }
 
-export function QueryPagination({
-  totalPages,
-  className,
-}: QueryPaginationProps) {
-  const searchParams = useSearchParams();
+const pageHref = (page: number) => (page <= 1 ? "/posts" : `/posts?page=${page}`);
 
-  const currentPage = Number(searchParams.get("page")) || 1;
-
-  const prevPage = currentPage - 1;
-  const nextPage = currentPage + 1;
-
-  const createPageURL = (pageNumber: number | string) => {
-    const params = new URLSearchParams(searchParams);
-    params.set("page", pageNumber.toString());
-    return `?${params.toString()}`;
-  };
-
+export function QueryPagination({ currentPage, totalPages }: QueryPaginationProps) {
+  if (totalPages <= 1) return null;
   return (
-    <Pagination className={className}>
-      <PaginationContent>
-        {prevPage >= 1 ? (
-          <PaginationItem>
-            <PaginationPrevious href={createPageURL(prevPage)} />
-          </PaginationItem>
-        ) : null}
-
-        {Array(totalPages)
-          .fill("")
-          .map((_, index) => (
-            <PaginationItem
-              className="hidden sm:inline-block"
-              key={`page-button-${index}`}
-            >
-              <PaginationLink
-                isActive={currentPage === index + 1}
-                href={createPageURL(index + 1)}
-              >
-                {index + 1}
-              </PaginationLink>
-            </PaginationItem>
-          ))}
-
-        {nextPage <= totalPages ? (
-          <PaginationItem>
-            <PaginationNext href={createPageURL(nextPage)} />
-          </PaginationItem>
-        ) : null}
-      </PaginationContent>
-    </Pagination>
+    <nav className="rc-pagination site-pagination" aria-label="Pagination">
+      {currentPage > 1 ? (
+        <Link className="rc-button" href={pageHref(currentPage - 1)} rel="prev">
+          Previous
+        </Link>
+      ) : null}
+      {Array.from({ length: totalPages }, (_, index) => index + 1).map((page) => (
+        <Link
+          key={page}
+          className="rc-button"
+          data-icon-only
+          href={pageHref(page)}
+          aria-label={`Page ${page}`}
+          aria-current={page === currentPage ? "page" : undefined}
+        >
+          {page}
+        </Link>
+      ))}
+      {currentPage < totalPages ? (
+        <Link className="rc-button" href={pageHref(currentPage + 1)} rel="next">
+          Next
+          <RcIcon name="arrowRight" />
+        </Link>
+      ) : null}
+    </nav>
   );
 }
