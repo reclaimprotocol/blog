@@ -22,6 +22,8 @@ Anyone who has bought a resale ticket off a story knows that fear. Aniket Chaudh
 
 The scam is simple, and that's why it works. A screenshot is a copy, and a copy can be sent to anyone. The seller posts one ticket, sends the same picture to ten buyers, collects ten UPI payments, and stops replying. The truth only comes out at the gate, and by then the seller is long gone.
 
+<ReticketTenBuyers />
+
 Aniket set two rules for Reticket. You can't list a ticket unless you can prove it's yours. And you can't sell it for more than you paid.
 
 Both rules depend on facts locked inside the seller's ticketing account: does this booking exist right now, and what did it actually cost? Reticket can't see into that account, and neither can the buyer.
@@ -50,9 +52,13 @@ Line up the options a marketplace has, and each one has a hole in it.
 
 Reclaim takes that trust out of the picture. When a seller signs in, Reclaim produces a proof that the booking data came from the ticketing site's own servers and wasn't changed on the way. If someone intercepts the connection, tampers with the request or edits the response, the proof doesn't hold. The seller's password stays between the seller and the ticketing site, and it never reaches Reticket. (If you want to see how a proof like this is put together, we built [a 3D walkthrough of it](/posts/how-a-tee-proof-is-made).)
 
+<ReticketTamperProof />
+
 What Reticket receives is a short list of facts it can rely on: the event, the tickets and the price paid.
 
 It's also quick. A seller picks the show, taps to verify, and signs in to the ticketing account they already use, on a screen they already know. Reclaim reads the booking, and the listing is ready. There's nothing to upload and no wait for someone to review a document. Most sellers are done in about a minute. The quickest have done it in 30 seconds.
+
+<ReticketMinuteFlow />
 
 When Aniket found Reclaim, he wrote that it was "exactly what i was looking for. a seamless verification flow that could integrate well within our app."
 
@@ -65,6 +71,8 @@ And when he told us how it compared with everything else he'd looked at, he didn
 ## What a check can't do, and what Reticket does about it
 
 A check at listing time proves the ticket was real and in the seller's account at that moment. It can't stop a seller from doing something with the ticket afterwards, and Reticket doesn't pretend otherwise. The buyer's money is held until after the show, and sellers put down a refundable deposit when they list. So the ticket is checked when it goes up for sale, and nobody gets paid for a ticket that never arrives.
+
+<ReticketMoneyTimeline />
 
 ## The numbers so far
 

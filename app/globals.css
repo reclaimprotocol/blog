@@ -185,6 +185,202 @@ html[data-theme="dark"] .site-brand-mark[data-for-theme="dark"] {
   color: var(--rc-color-action-primary);
 }
 
+/* ===== Ambient background =====
+   Fixed layer under the guilloche: corner glows (as on the previous blog),
+   drifting purple blobs whose radial gradients fade to transparent at the
+   edge, and rare sparkles. Only transform and opacity animate. */
+
+.rc-surface > .site-ambient {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: fixed;
+  z-index: 0;
+}
+.site-ambient {
+  --ambient-violet: #8b6cff;
+  --ambient-strength: 1;
+}
+html[data-theme="dark"] .site-ambient {
+  --ambient-violet: #9d85ff;
+  --ambient-strength: 1.35;
+}
+
+.site-ambient__glow {
+  position: absolute;
+}
+.site-ambient__glow[data-corner="start"] {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--rc-color-action-primary) 12%, transparent) 0%,
+    transparent 68%
+  );
+  block-size: 52vw;
+  inline-size: 52vw;
+  inset-block-start: -18vw;
+  inset-inline-start: -16vw;
+}
+.site-ambient__glow[data-corner="end"] {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--rc-color-action-primary) 12%, transparent) 0%,
+    transparent 66%
+  );
+  block-size: 44vw;
+  inline-size: 44vw;
+  inset-block-end: -16vw;
+  inset-inline-end: -12vw;
+}
+
+.site-ambient__blob {
+  --blob-size: 38vmax;
+  animation: ambient-drift var(--blob-duration, 48s) ease-in-out infinite
+    alternate;
+  animation-delay: var(--blob-delay, 0s);
+  background: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--blob-color) calc(9% * var(--ambient-strength)), transparent) 0%,
+    color-mix(in srgb, var(--blob-color) calc(4% * var(--ambient-strength)), transparent) 38%,
+    transparent 70%
+  );
+  block-size: var(--blob-size);
+  border-radius: 50%;
+  inline-size: var(--blob-size);
+  position: absolute;
+  will-change: transform;
+}
+.site-ambient__blob:nth-of-type(3) {
+  --blob-color: var(--ambient-violet);
+  --blob-duration: 52s;
+  inset-block-start: 8%;
+  inset-inline-start: 6%;
+}
+.site-ambient__blob:nth-of-type(4) {
+  --blob-color: var(--rc-color-action-primary-hover);
+  --blob-duration: 61s;
+  --blob-delay: -17s;
+  --blob-size: 44vmax;
+  inset-block-start: 30%;
+  inset-inline-end: -4%;
+}
+.site-ambient__blob:nth-of-type(5) {
+  --blob-color: var(--ambient-violet);
+  --blob-duration: 57s;
+  --blob-delay: -31s;
+  --blob-size: 32vmax;
+  inset-block-end: -6%;
+  inset-inline-start: 22%;
+}
+.site-ambient__blob:nth-of-type(6) {
+  --blob-color: var(--rc-color-action-primary-hover);
+  --blob-duration: 67s;
+  --blob-delay: -9s;
+  --blob-size: 28vmax;
+  inset-block-start: -8%;
+  inset-inline-end: 24%;
+}
+@keyframes ambient-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(6vw, -4vh, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-4vw, 5vh, 0) scale(0.94);
+  }
+  100% {
+    transform: translate3d(3vw, 2vh, 0) scale(1.04);
+  }
+}
+
+/* Four-point glints, each visible for about 9% of a 7–16s cycle. Durations
+   and delays are staggered, so one or two show at a time, in different spots. */
+.site-ambient__sparkle {
+  animation: ambient-sparkle var(--sparkle-duration, 19s) ease-out infinite;
+  animation-delay: var(--sparkle-delay, 0s);
+  background: radial-gradient(
+      circle,
+      var(--sparkle-color) 0 1px,
+      transparent 2.5px
+    ),
+    linear-gradient(transparent 44%, var(--sparkle-color) 50%, transparent 56%),
+    linear-gradient(90deg, transparent 44%, var(--sparkle-color) 50%, transparent 56%);
+  block-size: var(--sparkle-size, 16px);
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  inline-size: var(--sparkle-size, 16px);
+  opacity: 0;
+  position: absolute;
+  --sparkle-color: color-mix(in srgb, var(--rc-color-action-primary-hover) 80%, transparent);
+}
+html[data-theme="dark"] .site-ambient__sparkle {
+  --sparkle-color: rgba(230, 228, 255, 0.9);
+}
+/* Light mode: pale violet on white barely registers, so go deeper, bigger,
+   thicker, with a soft glow, and hold each twinkle a little longer. */
+html:not([data-theme="dark"]) .site-ambient__sparkle {
+  --sparkle-color: rgba(52, 40, 255, 0.95);
+  animation-name: ambient-sparkle-light;
+  background: radial-gradient(circle, var(--sparkle-color) 0 1.6px, transparent 3.5px),
+    linear-gradient(transparent 40%, var(--sparkle-color) 50%, transparent 60%),
+    linear-gradient(90deg, transparent 40%, var(--sparkle-color) 50%, transparent 60%);
+  filter: drop-shadow(0 0 5px rgba(102, 102, 255, 0.75));
+  scale: 1.5;
+}
+@keyframes ambient-sparkle-light {
+  0%,
+  80% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0deg);
+  }
+  86%,
+  92% {
+    opacity: 1;
+    transform: scale(1) rotate(30deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(60deg);
+  }
+}
+.site-ambient__sparkle:nth-of-type(1) { inset: 18% auto auto 12%; --sparkle-duration: 7s; --sparkle-delay: -1s; }
+.site-ambient__sparkle:nth-of-type(2) { inset: 42% 9% auto auto; --sparkle-duration: 9s; --sparkle-delay: -4s; --sparkle-size: 20px; }
+.site-ambient__sparkle:nth-of-type(3) { inset: 71% auto auto 28%; --sparkle-duration: 8s; --sparkle-delay: -6s; }
+.site-ambient__sparkle:nth-of-type(4) { inset: 12% 31% auto auto; --sparkle-duration: 11s; --sparkle-delay: -2s; --sparkle-size: 20px; }
+.site-ambient__sparkle:nth-of-type(5) { inset: 58% auto auto 6%; --sparkle-duration: 10s; --sparkle-delay: -7s; }
+.site-ambient__sparkle:nth-of-type(6) { inset: 84% 18% auto auto; --sparkle-duration: 13s; --sparkle-delay: -9s; }
+.site-ambient__sparkle:nth-of-type(7) { inset: 33% auto auto 47%; --sparkle-duration: 12s; --sparkle-delay: -5s; --sparkle-size: 22px; }
+.site-ambient__sparkle:nth-of-type(8) { inset: 24% auto auto 68%; --sparkle-duration: 14s; --sparkle-delay: -11s; }
+.site-ambient__sparkle:nth-of-type(9) { inset: 66% 34% auto auto; --sparkle-duration: 15s; --sparkle-delay: -3s; --sparkle-size: 20px; }
+.site-ambient__sparkle:nth-of-type(10) { inset: 9% auto auto 41%; --sparkle-duration: 16s; --sparkle-delay: -13s; }
+.site-ambient__sparkle:nth-of-type(11) { inset: 50% auto auto 86%; --sparkle-duration: 9.5s; --sparkle-delay: -8s; }
+.site-ambient__sparkle:nth-of-type(12) { inset: 90% auto auto 52%; --sparkle-duration: 12.5s; --sparkle-delay: -10s; --sparkle-size: 20px; }
+@keyframes ambient-sparkle {
+  0%,
+  88% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0deg);
+  }
+  92% {
+    opacity: 1;
+    transform: scale(1) rotate(25deg);
+  }
+  97%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(45deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-ambient__blob {
+    animation: none;
+  }
+  .site-ambient__sparkle {
+    display: none;
+  }
+}
+
 /* ===== Post cards ===== */
 
 .post-grid {
@@ -369,4 +565,88 @@ html[data-theme="dark"] .site-brand-mark[data-for-theme="dark"] {
   border: 1px solid var(--line-2);
   border-radius: 2px;
   color: var(--card-foreground);
+}
+
+/* ---------------------------------------------------------------------------
+ * Hand-drawn diagrams (components/reticket-diagrams.tsx)
+ * Excalifont is OFL-1.1, Latin subset; see public/fonts/excalifont/OFL.txt.
+ * ------------------------------------------------------------------------ */
+@font-face {
+  font-family: "Excalifont";
+  src: url("/fonts/excalifont/excalifont-latin.woff2") format("woff2");
+  font-display: swap;
+}
+.rt-sketch {
+  --sk-ink: #1e1e1e;
+  --sk-muted: #6b6b6b;
+  --sk-paper: #fdfcf7;
+  --sk-brand: #0000ee;
+  background: var(--sk-paper);
+  background-image: radial-gradient(rgba(30, 30, 30, 0.07) 1px, transparent 1px);
+  background-size: 18px 18px;
+  border: 1px solid var(--line-2, rgba(0, 0, 0, 0.08));
+  border-radius: 18px;
+  margin: 2.25rem 0;
+  padding: 18px 14px 12px;
+}
+html[data-theme="dark"] .rt-sketch {
+  --sk-ink: #e9e9ec;
+  --sk-muted: #a3a3ad;
+  --sk-paper: #141419;
+  --sk-brand: #9aa4ff;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+}
+html[data-theme="dark"] .rt-sketch .sk-fill { opacity: 0.32; }
+html[data-theme="dark"] .rt-sketch .sk-hachure { opacity: 0.45; }
+.rt-sketch-svg { display: block; height: auto; overflow: visible; width: 100%; }
+.rt-sketch .sk-text { font-family: "Excalifont", "Comic Sans MS", cursive; }
+.rt-sketch figcaption {
+  color: var(--sk-muted);
+  font-family: var(--rc-font-family-mono, ui-monospace, monospace);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* draw-in: armed after hydration, played when scrolled into view */
+.rt-sketch[data-armed] .sk-stroke { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.rt-sketch[data-armed] .sk-fill,
+.rt-sketch[data-armed] .sk-dashed { opacity: 0; }
+.rt-sketch[data-armed][data-in] .sk-stroke {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 700ms cubic-bezier(0.6, 0, 0.3, 1) var(--d, 0ms);
+}
+.rt-sketch[data-armed][data-in] .sk-fill,
+.rt-sketch[data-armed][data-in] .sk-dashed {
+  opacity: 1;
+  transition: opacity 500ms ease var(--d, 0ms);
+}
+html[data-theme="dark"] .rt-sketch[data-armed][data-in] .sk-fill { opacity: 0.32; }
+html[data-theme="dark"] .rt-sketch[data-armed][data-in] .sk-hachure { opacity: 0.45; }
+
+/* step states */
+.rt-sketch .sk-reveal,
+.rt-sketch .sk-stamp { transition: opacity 350ms ease, transform 350ms cubic-bezier(0.3, 1.6, 0.5, 1); transform-box: fill-box; transform-origin: center; }
+.rt-sketch .sk-off { opacity: 0; }
+.rt-sketch .sk-stamp.sk-off { transform: scale(0.3); }
+.rt-sketch .sk-on { opacity: 1; }
+.rt-sketch .sk-fly { transition: transform 600ms cubic-bezier(0.5, 0, 0.2, 1), opacity 250ms ease; }
+.rt-sketch .sk-move { transition: transform 800ms cubic-bezier(0.6, 0, 0.25, 1), opacity 300ms ease; }
+.rt-sketch .sk-hand { transition: transform 900ms cubic-bezier(0.5, 0, 0.3, 1.3); }
+.rt-sketch .sk-step { transition: transform 300ms cubic-bezier(0.3, 1.5, 0.5, 1); }
+.rt-sketch .sk-step.is-active { transform: translateY(-6px) rotate(-1deg); }
+.rt-sketch .sk-glow-green,
+.rt-sketch .sk-tint-red { transition: filter 300ms ease, opacity 300ms ease; }
+.rt-sketch .sk-glow-green { filter: drop-shadow(0 0 6px rgba(47, 158, 68, 0.9)); }
+.rt-sketch .sk-tint-red { opacity: 0.45; }
+.rt-sketch .sk-shake { animation: sk-shake 420ms ease 1; transform-box: fill-box; transform-origin: center; }
+@keyframes sk-shake {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  25% { transform: translateX(-4px) rotate(-3deg); }
+  50% { transform: translateX(4px) rotate(3deg); }
+  75% { transform: translateX(-2px) rotate(-1deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rt-sketch * { animation: none !important; transition: none !important; }
 }

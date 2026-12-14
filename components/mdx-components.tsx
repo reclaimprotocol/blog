@@ -1,6 +1,12 @@
 import Image from "next/image";
 import * as runtime from "react/jsx-runtime";
 import { Callout } from "./callout";
+import {
+  ReticketMinuteFlow,
+  ReticketMoneyTimeline,
+  ReticketTamperProof,
+  ReticketTenBuyers,
+} from "./reticket-diagrams";
 import { IntegrationStarterPack } from "./integration-starter-pack";
 import { MobileLiveViewComparison } from "./mobile-ux-comparison";
 import {
@@ -30,6 +36,10 @@ const components = {
   MobileLiveViewComparison,
   PopcornFleetFlowDiagram,
   ProductionMetricsChart,
+  ReticketMinuteFlow,
+  ReticketMoneyTimeline,
+  ReticketTamperProof,
+  ReticketTenBuyers,
   TeeTrustModel,
   WebRtcVncDiagram,
 };
