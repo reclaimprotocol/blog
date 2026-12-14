@@ -1,6 +1,6 @@
 ---
-title: "Aniket almost asked fans to forward their emails"
-description: "Reticket, a fan-to-fan concert ticket resale marketplace in India, has checked about 13,000 tickets worth about $410K with Reclaim. Its founder nearly built something else first."
+title: "One ticket, ten buyers: how Reticket checks every resale ticket"
+description: "In India, the same concert ticket often gets sold to several people, and only the first one through the gate gets in. Reticket checks every listing at the source with Reclaim: about 13,000 tickets so far."
 date: 2026-12-14
 tags: ["Case Study", "Marketplaces", "Usecases"]
 img: "/blog/posts/reticket/cover.jpg"
@@ -8,31 +8,27 @@ author: Mushaheed
 published: true
 ---
 
-When Aniket Chaudhary finally replied to us last week, he apologised for taking so long. It had been "quite an overwhelming month, handling so many customers and issues, pretty much on call 24x7 lol."
+Someone posts a sold-out show on their Instagram story. Ten people message them. The seller sends each of them the same screenshot, collects ten UPI payments, and goes quiet.
 
-Fair enough. December is concert season in India, and Reticket is where a lot of fans go when plans change and a ticket needs a new owner.
+The ticket might even be real. On the night, the first person to reach the gate gets in. The other nine find out there.
 
-I wanted to write this one down properly. Reticket is the clearest picture I have of what we're building, and it's a better story than anything I could make up.
+Aniket Chaudhary built [Reticket](https://reticket.in) so that fans would stop having to play those odds. It's a fan-to-fan resale marketplace in India, and every ticket on it is checked against the account it was booked on before it can be listed. That's about 13,000 tickets so far.
 
-## A ticket you can't hold
+## One ticket, sold ten times
 
-If you've bought a resale ticket in India, you know how it goes. Someone posts a story on Instagram. You end up in a WhatsApp group. They send a screenshot of the booking, you send a UPI payment to someone you've never met, and then you wait and hope.
+The scam works because a screenshot is a copy, and a copy can be sent to anyone. It doesn't matter whether the ticket behind it is real. Ten people can hold the same picture of it, and the seller can take ten payments for it. The gate is the first place anyone finds out.
 
-The screenshot is the whole deal. It's also easy to edit, easy to forward, and easy to sell five times over.
+Aniket set two rules for Reticket. You can't list a ticket unless you can prove it's yours. And you can't sell it for more than you paid.
 
-Aniket started Reticket with two rules. You can't list a ticket unless you can prove it's yours. And you can't sell it for more than you paid.
-
-Both rules need a fact that lives inside the seller's ticketing account: does this booking exist, and what did it cost? Reticket can't see that account, and neither can the buyer.
+Both rules depend on facts that live inside the seller's ticketing account: does this booking exist right now, and what did it cost? Reticket can't see that account, and the buyer can't either.
 
 ## The plan before Reclaim
 
-This is the part I didn't know until Aniket told me.
+Aniket's first idea was email. Sellers would forward their booking confirmation, and Reticket would check the email's signature to make sure it really came from the ticketing site.
 
-His first idea was email. Sellers would forward their booking confirmation to Reticket, and Reticket would check the email's signature to make sure it really came from the ticketing site.
+Signed emails are hard to fake, so it's a reasonable plan. But, as he told us, "that still leaves room for a lot of edge cases."
 
-It's a smart idea. Signed emails are hard to fake. But, in his words, "that still leaves room for a lot of edge cases."
-
-I can think of a few. A confirmation email tells you what someone booked, at the moment they booked it. It doesn't tell you whether the booking was cancelled since, or already passed to someone else. And every ticketing site formats its emails differently, so every one needs its own parser and its own exceptions.
+The biggest one is exactly the scam above. A confirmation email shows what someone booked on the day they booked it. It says nothing about whether the ticket has been cancelled since, or passed on to someone else. And the same email can be forwarded as many times as the screenshot can.
 
 Around the same time, he came across Reclaim. "it was exactly what i was looking for," he wrote. "a seamless verification flow that could integrate well within our app."
 
@@ -40,23 +36,25 @@ Around the same time, he came across Reclaim. "it was exactly what i was looking
 
 On Reticket, a seller picks the show and then, inside the Reticket app, signs in to the account they booked with. Reclaim reads the booking straight from the ticketing site: the event, the tickets, and the amount paid. The seller's password never reaches Reticket.
 
-The price they paid becomes the ceiling for their listing. They can ask for less. They can't ask for more.
+Because the check happens live, Reticket sees the booking as it stands on the day of listing, not as it was when the confirmation email went out.
+
+The price they paid becomes the ceiling for their listing. They can ask for less, but not more.
 
 Most sellers get through this in about a minute. The quickest have done it in 30 seconds.
+
+A check at listing time can't stop a seller from doing something with the ticket afterwards, and Reticket doesn't pretend it can. The buyer's money is held until after the show, and sellers put down a refundable deposit when they list. Reclaim proves the ticket was real and theirs when they listed it. Reticket makes sure nobody gets paid for a ticket that never arrives.
 
 ## The numbers so far
 
 Reclaim has checked about **\$410K** worth of bookings for Reticket. That's roughly **13,000 tickets**.
 
-About **3,000** of those were for Fred again.., worth around **\$140K** on their own. Nearly one in four tickets that have gone through Reticket, for one artist.
+About **3,000** of those were for Fred again.., worth around **\$140K** on their own. One artist accounts for nearly one in four tickets that have gone through Reticket.
 
-I like these numbers for an unglamorous reason. Each of those 13,000 tickets was checked against the place it was actually booked, by a fan who probably had somewhere better to be. About a minute is what that costs them.
+Each of those 13,000 tickets was checked against the place it was actually booked, by a fan who probably had somewhere better to be. About a minute is what that costs them.
 
 ## What I took away
 
-We usually talk about Reclaim in terms of fraud: forged payslips, edited bank statements, fake employees. Reticket uses it a little differently.
-
-The price a seller paid is a verified fact, so Reticket can turn it into a rule and let the product enforce it. Nobody on Aniket's team has to squint at screenshots, and nobody has to argue about markups in DMs.
+We usually talk about Reclaim in terms of fraud: forged payslips, edited bank statements, fake employees. Reticket uses it a little differently. The price a seller paid is a verified fact, so Reticket turns it into a rule and lets the product enforce it. Nobody on Aniket's team has to squint at screenshots or argue about markups in DMs.
 
 His message to us opened with this:
 
@@ -66,13 +64,11 @@ We left his words lowercase. That's how he sent them.
 
 ## About the pattern on that ticket
 
-One more thing. Scroll back up to the ticket at the top of this post and look at the stub.
+Scroll back up to the ticket at the top of this post and look at the stub.
 
 That spiral of looping rings is called a guilloche. It's also our mark, and it sits faintly behind every page of this site. Engravers cut patterns like it on a machine called a rose engine, and printers put them on banknotes, passports, share certificates and a lot of paper tickets, because they were so hard to copy by hand.
 
-For a long time, that was how a piece of paper proved it was real.
-
-Paper tickets are mostly gone, and an engraved pattern can't follow a ticket onto a phone screen. We kept it as our mark anyway. It's a reminder of the job: make the real thing easy to prove, so the fake one isn't worth making.
+For a long time, that was how a piece of paper proved it was real. An engraved pattern can't follow a ticket onto a phone screen, though, and a screenshot copies perfectly. So the proof has to come from somewhere else: the account where the ticket actually lives.
 
 (Banknotes have one more trick, and so does that ticket. Zoom in on the perforation.)
 
@@ -80,6 +76,6 @@ Paper tickets are mostly gone, and an engraved pattern can't follow a ticket ont
 
 If your product asks people to "upload proof" of something that lives in an online account (a booking, a subscription, a membership, earnings on another platform), the same check works for you. Pick the website and the fields you need at [build.reclaimprotocol.org](https://build.reclaimprotocol.org), and integrate with one prompt through our MCP.
 
-And if you're in India and going to a show this season, [reticket.in](https://reticket.in) is where the tickets are real.
+And if you're going to a show in India this season, you don't have to be one of the nine. [reticket.in](https://reticket.in).
 
-Thanks to Aniket for the numbers, the honesty, and for answering us in the middle of what sounds like the busiest month of his life.
+Thanks to Aniket for the numbers and the honesty, and for answering all of this during what he called a month of being "pretty much on call 24x7."
