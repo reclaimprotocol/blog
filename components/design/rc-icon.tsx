@@ -1,12 +1,9 @@
-import { icon, type ReclaimIconName } from "@reclaimprotocol/design/icons";
-
-const VIEW_BOX = /viewBox="([^"]+)"/;
-const BODY = /^<svg[^>]*>([\s\S]*)<\/svg>$/;
+import { iconParts, type ReclaimIconName } from "@reclaimprotocol/design/icons";
 
 /**
  * Renders a @reclaimprotocol/design icon as a real <svg> element, so the
  * package's direct-child selectors (`.rc-button > svg`, `.rc-nav-link > svg`)
- * still match. The SVG bodies are static strings shipped with the package.
+ * match. The SVG bodies are static strings shipped with the package.
  */
 export function RcIcon({
   name,
@@ -17,21 +14,17 @@ export function RcIcon({
   label?: string;
   className?: string;
 }) {
-  const source = icon(name);
+  const { viewBox, body, attributes } = iconParts(name);
+  const { "aria-hidden": _hidden, ...presentation } = attributes;
   return (
     <svg
+      {...presentation}
       className={className}
-      viewBox={VIEW_BOX.exec(source)?.[1] ?? "0 0 24 24"}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.5}
-      strokeLinecap="square"
-      strokeLinejoin="miter"
-      focusable="false"
+      viewBox={viewBox}
       {...(label
         ? { role: "img", "aria-label": label }
         : { "aria-hidden": true })}
-      dangerouslySetInnerHTML={{ __html: BODY.exec(source)?.[1] ?? "" }}
+      dangerouslySetInnerHTML={{ __html: body }}
     />
   );
 }

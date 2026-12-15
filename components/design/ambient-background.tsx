@@ -2,21 +2,18 @@ const BLOBS = 4;
 const SPARKLES = 12;
 
 /**
- * Decorative page atmosphere behind the guilloche: the two corner glows from
- * the previous blog, a few slow-drifting purple blobs with fully faded edges,
- * and occasional sparkles. CSS only (see "Ambient background" in globals.css); it is
- * static under `prefers-reduced-motion`.
+ * The design package's ambient background (`.rc-ambient`): two corner glows,
+ * slow-drifting violet blobs with faded edges, and occasional sparkles. CSS
+ * only and decorative; still under `prefers-reduced-motion`.
  */
 export function AmbientBackground() {
   return (
-    <div className="site-ambient" aria-hidden="true">
-      <div className="site-ambient__glow" data-corner="start" />
-      <div className="site-ambient__glow" data-corner="end" />
+    <div className="rc-ambient" aria-hidden="true">
       {Array.from({ length: BLOBS }, (_, index) => (
-        <div key={`blob-${index}`} className="site-ambient__blob" />
+        <span key={`blob-${index}`} className="rc-ambient__blob" />
       ))}
       {Array.from({ length: SPARKLES }, (_, index) => (
-        <span key={`sparkle-${index}`} className="site-ambient__sparkle" />
+        <i key={`sparkle-${index}`} className="rc-ambient__sparkle" />
       ))}
     </div>
   );
