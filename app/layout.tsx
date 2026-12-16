@@ -12,6 +12,7 @@ import PrimarySiteNav from "@/components/common/primary-site-nav";
 import PrimarySiteFooter from "@/components/common/primary-site-footer";
 import { ReclaimBehaviors } from "@/components/design/reclaim-behaviors";
 import { AmbientBackground } from "@/components/design/ambient-background";
+import { GoogleAnalytics } from "@/components/google-analytics";
 
 // Self-hosted (latin subset) so builds don't depend on fetching Google Fonts.
 const ibmPlexMono = localFont({
@@ -72,6 +73,7 @@ export default function RootLayout({
             <PrimarySiteFooter />
           </div>
         </Providers>
+        <GoogleAnalytics />
       </body>
     </html>
   );
